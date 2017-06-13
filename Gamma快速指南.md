@@ -88,7 +88,7 @@ public class HelloServiceImpl implements HelloService
 ```
 其中的gamma:exporter表示发布服务，发布的服务名称是helloService，实现的接口是`com.king.caesar.gamma.demo.api.HelloService`，具体实现为helloImpl。
 ### 配置gamma.properties
-在classpath下新建gamma.properties文件配置服务注册中心、服务IP和Port等信息，下面是一个最简的配置：
+在classpath下新建gamma.properties文件配置服务注册中心、服务IP和Port等信息，下面是一个最简配置：
 ```
 #all time unit is millisecond
 registry.connect.timeout=2000
@@ -111,7 +111,7 @@ startup.xml文件用于启动gamma框架，下面是一个最简配置：
 	</ContextParam>
 </Startup>
 ```
-上面配置的为spring的context location文件信息。
+上面配置spring容器启动的必要信息。
 ### 启动服务端
 下面的几行代码负责启动服务端：
 ```
