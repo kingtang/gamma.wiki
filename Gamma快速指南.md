@@ -10,5 +10,5 @@ gamma默认采用zookeeper实现服务注册和发现，当然也可以扩展实
 ### 编写服务api
 `public interface HelloService`    
     `{`    
-        `String sayHello(String request);`    
+            `String sayHello(String request);`    
     `}`
