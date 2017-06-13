@@ -1,5 +1,5 @@
 # 快速入门
-提供一个最简单微服务调用示例，详细代码可参见[demo工程](https://github.com/kingtang/gamma/tree/master/gamma.demo)
+提供一个最简单的微服务调用示例，详细代码可参见[demo工程](https://github.com/kingtang/gamma/tree/master/gamma.demo)
 ## 环境依赖
 > JDK1.7及以上
 > Maven
