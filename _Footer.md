@@ -1,1 +1,1 @@
-Gamm快速开始
+Copyright 2009-2016 Gamma, Inc.
