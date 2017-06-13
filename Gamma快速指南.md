@@ -131,4 +131,52 @@ public class ServerStartup
 }
 ```
 至此服务端已经配置并启动成功。
-### 
+### 客户端实现
+pom文件添加依赖
+```
+<dependency>
+    	<groupId>com.king.caesar</groupId>
+    	<artifactId>gamma.demo.api</artifactId>
+    	<version>1.0.0</version>
+    </dependency>
+    <dependency>
+    	<groupId>com.king.caesar</groupId>
+    	<artifactId>gamma.spring</artifactId>
+    </dependency>
+    <dependency>
+    	<groupId>com.king.caesar</groupId>
+    	<artifactId>gamma.connector</artifactId>
+    </dependency>
+```
+### 客户端配置
+客户端配置参见服务端的gamma.properties和startup.xml配置
+### 启动客户端
+启动客户端只需要下面几行代码：
+```
+package com.king.caesar.gamma.demo.client;
+
+import org.springframework.context.ApplicationContext;
+
+import com.king.caesar.gamma.Bootstrap;
+import com.king.caesar.gamma.core.util.ContextHolder;
+import com.king.caesar.gamma.demo.api.HelloService;
+
+/**
+ * 客户端
+ * @author Administrator
+ *
+ */
+public class Startup {
+	public static void main(String[] args) {
+		System.err.println("Begin to start...");
+		Bootstrap bootstrap = new Bootstrap();
+		bootstrap.init();
+		bootstrap.start();
+		ApplicationContext context = ContextHolder.getContext();
+		HelloService bean = (HelloService) context.getBean("hello");
+		String response = bean.sayHello("hello!");
+		System.out.println(response);
+	}
+}
+```
+至此客户端启动成功，并完成远程调用。
