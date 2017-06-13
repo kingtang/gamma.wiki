@@ -14,3 +14,20 @@ public interface HelloService
     String sayHello(String request);
 }
 ```
+### 导入服务api
+在src/main/resources下新建META-INF/sring/gamma-importer.xml文件其中的内容如下
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:gamma="http://gamma.caesar.com/schema/gamma"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://gamma.caesar.com/schema/gamma
+        http://gamma.caesar.com/schema/gamma/gamma.xsd">
+
+	<gamma:importer name="hello"
+		interface="com.king.caesar.gamma.demo.api.HelloService"
+		remoteServiceId="helloService">
+	</gamma:importer>
+</beans>
+```
