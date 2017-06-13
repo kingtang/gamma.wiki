@@ -69,3 +69,32 @@ public class HelloServiceImpl implements HelloService
     
 }
 ```
+### 导出服务
+在服务端的代码工程src/main/resources下新建META/spring/gamma-exporter.xml文件，内容如下：
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:gamma="http://gamma.caesar.com/schema/gamma"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://gamma.caesar.com/schema/gamma
+        http://gamma.caesar.com/schema/gamma/gamma.xsd">
+
+	<bean id="helloImpl" class="com.king.caesar.gamma.demo.server.HelloServiceImpl" />
+	<gamma:exporter name="helloService"
+		interface="com.king.caesar.gamma.demo.api.HelloService" ref="helloImpl">
+	</gamma:exporter>
+</beans>
+```
+其中的gamma:exporter表示发布服务，发布的服务名称是helloService，实现的接口是`com.king.caesar.gamma.demo.api.HelloService`，具体实现为helloImpl。
+### 配置gamma.properties
+在classpath下新建gamma.properties文件配置服务注册中心、服务IP和Port等信息，下面是一个最简化的配置：
+```
+#all time unit is millisecond
+registry.connect.timeout=2000
+registry.session.timeout=2000
+registry.address=127.0.0.1:2181
+application=beta
+gamma.address=127.0.0.1:5451
+```
+gamma.address配置为服务的ip和端口，application为应用名称
