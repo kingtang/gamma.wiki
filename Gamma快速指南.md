@@ -31,3 +31,5 @@ public interface HelloService
 	</gamma:importer>
 </beans>
 ```
+其中gamma:importer表示导入某个服务，本地服务名为hello，服务实现的接口为`com.king.caesar.gamma.demo.api.HelloService`，远程的服务名为helloService。
+### 服务端实现
