@@ -88,7 +88,7 @@ public class HelloServiceImpl implements HelloService
 ```
 其中的gamma:exporter表示发布服务，发布的服务名称是helloService，实现的接口是`com.king.caesar.gamma.demo.api.HelloService`，具体实现为helloImpl。
 ### 配置gamma.properties
-在classpath下新建gamma.properties文件配置服务注册中心、服务IP和Port等信息，下面是一个最简化的配置：
+在classpath下新建gamma.properties文件配置服务注册中心、服务IP和Port等信息，下面是一个最简的配置：
 ```
 #all time unit is millisecond
 registry.connect.timeout=2000
@@ -97,4 +97,38 @@ registry.address=127.0.0.1:2181
 application=beta
 gamma.address=127.0.0.1:5451
 ```
-gamma.address配置为服务的ip和端口，application为应用名称
+gamma.address表示服务的ip和端口，application表示应用名称，registry.address表示注册中心的地址。
+### 配置startup.xml
+startup.xml文件用于启动gamma框架，下面是一个最简配置：
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<Startup>
+	<ContextParam>
+		<name>springConfigLocations</name>
+		<value>
+			classpath*:/META-INF/spring/*-exporter.xml,classpath*:/META-INF/spring/gamma-connector.xml,classpath*:/META-INF/spring/gamma-engine.xml,classpath*:/META-INF/spring/gamma-rpc.xml
+		</value>
+	</ContextParam>
+</Startup>
+```
+上面配置的为spring的context location文件信息。
+### 启动服务端
+下面的几行代码负责启动服务端：
+```
+package com.king.caesar.gamma.demo.server;
+
+import com.king.caesar.gamma.Bootstrap;
+
+public class ServerStartup
+{
+    public static void main(String[] args)
+    {
+        System.err.println("Begin to start server...");
+        Bootstrap bootstrap = new Bootstrap();
+        bootstrap.init();
+        bootstrap.start();
+    }
+}
+```
+至此服务端已经配置并启动成功。
+### 
